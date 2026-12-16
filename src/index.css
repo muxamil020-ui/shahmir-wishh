@@ -1,0 +1,317 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --pink-bg: #ffe4ef;
+    --pink-light: #ffc0d9;
+    --pink-pastel: #ffd6e7;
+    --pink-hot: #ff69a6;
+    --pink-deep: #e75480;
+    --rose-gold: #d496a7;
+    --ink-berry: #5c1d35;
+    --ink-muted: #8a3a57;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #ffe4ef;
+    color: #5c1d35;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-cursive {
+  font-family: "Dancing Script", cursive;
+}
+
+.font-sans-modern {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Romantic keyframe animations (compositor-friendly transform & opacity) */
+@keyframes floatUpHeart {
+  0% {
+    transform: translateY(105vh) translateX(0) scale(0.7) rotate(-8deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateY(48vh) translateX(18px) scale(1) rotate(8deg);
+    opacity: 0.8;
+  }
+  88% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(-14vh) translateX(-14px) scale(0.85) rotate(-6deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fallPetal {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(50vh) translateX(28px) rotate(160deg);
+    opacity: 0.85;
+  }
+  90% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(108vh) translateX(-20px) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkleSparkle {
+  0%, 100% {
+    transform: scale(0.55) rotate(0deg);
+    opacity: 0.25;
+  }
+  50% {
+    transform: scale(1.15) rotate(22deg);
+    opacity: 0.95;
+  }
+}
+
+@keyframes teddyBob {
+  0%, 100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1.5deg);
+  }
+}
+
+@keyframes balloonFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+}
+
+@keyframes butterflyFlight {
+  0%, 100% {
+    transform: translate(0px, 0px) rotate(-6deg);
+  }
+  25% {
+    transform: translate(22px, -18px) rotate(5deg);
+  }
+  50% {
+    transform: translate(42px, 6px) rotate(-4deg);
+  }
+  75% {
+    transform: translate(16px, 20px) rotate(8deg);
+  }
+}
+
+@keyframes wingFlutter {
+  0%, 100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.32);
+  }
+}
+
+@keyframes candleFlicker {
+  0%, 100% {
+    transform: scale(1) rotate(-2deg);
+    opacity: 0.95;
+  }
+  33% {
+    transform: scale(1.08, 0.94) rotate(2.5deg);
+    opacity: 1;
+  }
+  66% {
+    transform: scale(0.95, 1.06) rotate(-1.5deg);
+    opacity: 0.9;
+  }
+}
+
+@keyframes gentlePulseGlow {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 8px rgba(255, 105, 166, 0.35));
+  }
+  50% {
+    transform: scale(1.03);
+    filter: drop-shadow(0 0 18px rgba(231, 84, 128, 0.65));
+  }
+}
+
+@keyframes playfulShake {
+  0%, 100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  20% {
+    transform: translateX(-6px) rotate(-6deg);
+  }
+  40% {
+    transform: translateX(6px) rotate(6deg);
+  }
+  60% {
+    transform: translateX(-5px) rotate(-4deg);
+  }
+  80% {
+    transform: translateX(5px) rotate(4deg);
+  }
+}
+
+@keyframes wordRevealPop {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes burstParticle {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx, 0px), var(--ty, -60px)) scale(0.25) rotate(var(--rot, 120deg));
+    opacity: 0;
+  }
+}
+
+@keyframes confettiRiseAndFall {
+  0% {
+    transform: translate(0, 0) scale(0.6) rotate(0deg);
+    opacity: 1;
+  }
+  30% {
+    transform: translate(calc(var(--tx, 0px) * 0.5), var(--ty, -120px)) scale(1.1) rotate(140deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx, 40px), calc(var(--ty, -120px) + 260px)) scale(0.75) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes stageEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes finalLoveGlow {
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(255, 105, 166, 0.35), 0 0 24px rgba(231, 84, 128, 0.25);
+  }
+  50% {
+    text-shadow: 0 0 18px rgba(255, 105, 166, 0.75), 0 0 36px rgba(231, 84, 128, 0.55);
+  }
+}
+
+.animate-float-heart {
+  animation: floatUpHeart var(--dur, 12s) linear infinite;
+}
+
+.animate-fall-petal {
+  animation: fallPetal var(--dur, 11s) linear infinite;
+}
+
+.animate-twinkle {
+  animation: twinkleSparkle var(--dur, 3.2s) ease-in-out infinite;
+}
+
+.animate-teddy-bob {
+  animation: teddyBob 3.8s ease-in-out infinite;
+}
+
+.animate-balloon-float {
+  animation: balloonFloat var(--dur, 3.6s) ease-in-out infinite;
+}
+
+.animate-butterfly-flight {
+  animation: butterflyFlight var(--dur, 8s) ease-in-out infinite;
+}
+
+.animate-wing-flutter {
+  transform-origin: center;
+  animation: wingFlutter 0.32s ease-in-out infinite;
+}
+
+.animate-candle-flicker {
+  transform-origin: bottom center;
+  animation: candleFlicker 1.2s ease-in-out infinite;
+}
+
+.animate-gentle-glow {
+  animation: gentlePulseGlow 2.4s ease-in-out infinite;
+}
+
+.animate-playful-shake {
+  animation: playfulShake 0.4s ease-in-out;
+}
+
+.animate-word-reveal {
+  animation: wordRevealPop 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-stage-enter {
+  animation: stageEnter 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-final-glow {
+  animation: finalLoveGlow 2.5s ease-in-out infinite;
+}
+
+/* 3D Calendar Flip utilities */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.rotate-x-180 {
+  transform: rotateX(-180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-heart,
+  .animate-fall-petal,
+  .animate-twinkle,
+  .animate-teddy-bob,
+  .animate-balloon-float,
+  .animate-butterfly-flight,
+  .animate-wing-flutter,
+  .animate-candle-flicker,
+  .animate-gentle-glow,
+  .animate-final-glow {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Happy Birthday Shahmir",
+  "description": "A romantic, interactive birthday surprise journey crafted with love for Shahmir on 25 December 2026.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
