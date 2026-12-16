@@ -178,7 +178,19 @@ export const StageBirthdayPopup: React.FC<StageBirthdayPopupProps> = ({ onComple
           />
         </div>
 
-        <h2 className="mt-2 font-cursive text-3xl sm:text-4xl md:text-[42px] font-bold text-[#E75480] leading-snug text-balance">
+        {/* Framed Portrait of Shahmir */}
+        <div className="mt-4 mb-3 flex justify-center">
+          <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-tr from-[#FF69A6] via-[#FFC0D9] to-[#E75480] shadow-[0_10px_24px_rgba(231,84,128,0.28)]">
+            <img
+              src="/assets/aistudio/WhatsApp_Image_2026-12-16_at_11.47.42_PM__2__975c4f98.jpeg"
+              alt="Shahmir smiling"
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover object-top rounded-full border-2 border-white"
+            />
+          </div>
+        </div>
+
+        <h2 className="mt-1 font-cursive text-3xl sm:text-4xl md:text-[42px] font-bold text-[#E75480] leading-snug text-balance">
           HAPPY BIRTHDAY TO YOU, MY LOVE SHAHMIR! 🎂💗
         </h2>
 

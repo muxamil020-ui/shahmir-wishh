@@ -1,10 +1,16 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Heart, RotateCcw, Sparkles } from 'lucide-react';
+import { Flame, Heart, RotateCcw, Sparkles, Wind } from 'lucide-react';
 import {
   AnimatedFlowerSVG,
   CandleWithFlameSVG,
   CuteTeddySVG,
 } from './RomanticIllustrations';
+import {
+  BirthdayCoupons,
+  LoveNoteJar,
+  ShahmirPolaroidGallery,
+} from './ShahmirGalleryAndExtras';
+import { musicEngine } from '../utils/romanticMusic';
 
 interface StageFinalWishProps {
   onReplay: () => void;
@@ -111,14 +117,60 @@ export const StageFinalWish: React.FC<StageFinalWishProps> = ({ onReplay }) => {
     return () => window.clearTimeout(timer);
   }, [visibleCount, totalWords, tokens]);
 
+  const [loveShowerId, setLoveShowerId] = useState(0);
+
   const toggleCandle = (index: number) => {
+    musicEngine.playBalloonPop();
     setCandlesLit((prev) => prev.map((lit, i) => (i === index ? !lit : lit)));
   };
 
   const allBlownOut = candlesLit.every((c) => !c);
 
+  const handleBlowAllCandles = () => {
+    if (allBlownOut) {
+      musicEngine.playSparkleChime();
+      setCandlesLit([true, true, true, true, true]);
+    } else {
+      musicEngine.playSparkleChime();
+      setCandlesLit([false, false, false, false, false]);
+      setLoveShowerId((id) => id + 1);
+    }
+  };
+
+  const triggerLoveShower = () => {
+    musicEngine.playSparkleChime();
+    setLoveShowerId((id) => id + 1);
+  };
+
   return (
     <section className="relative z-10 min-h-screen w-full bg-gradient-to-b from-[#FFE4EF]/85 via-[#FFD6E7]/85 to-[#FFC0D9]/85 py-12 sm:py-16 px-4 sm:px-6 animate-stage-enter">
+      {/* On-demand Floating Love Shower Burst */}
+      {loveShowerId > 0 && (
+        <div
+          key={loveShowerId}
+          className="fixed inset-0 pointer-events-none z-40 overflow-hidden"
+          aria-hidden="true"
+        >
+          {Array.from({ length: 22 }).map((_, idx) => (
+            <div
+              key={idx}
+              className="absolute bottom-0"
+              style={{
+                left: `${4 + idx * 4.3}%`,
+                animation: `floatUpHeart ${2.4 + (idx % 4) * 0.45}s ease-out ${(idx % 5) * 80}ms forwards`,
+              }}
+            >
+              <Heart
+                className="w-6 h-6 sm:w-8 sm:h-8"
+                style={{
+                  color: idx % 2 === 0 ? '#FF69A6' : '#E75480',
+                  fill: idx % 2 === 0 ? '#FF69A6' : '#FFC0D9',
+                }}
+              />
+            </div>
+          ))}
+        </div>
+      )}
       <div className="max-w-5xl mx-auto">
         {/* Celebration Header Banner with Animated Teddies */}
         <div className="flex flex-col items-center text-center mb-10">
@@ -193,13 +245,31 @@ export const StageFinalWish: React.FC<StageFinalWishProps> = ({ onReplay }) => {
 
             <div className="mt-4 text-center">
               <p className="font-cursive text-2xl font-bold text-[#E75480]">
-                Make a Birthday Wish 🎂
+                {allBlownOut ? 'Wish Sent To The Stars! 🌟💗' : 'Make a Birthday Wish 🎂'}
               </p>
               <p className="text-xs text-[#8A3A57] mt-1">
                 {allBlownOut
-                  ? 'May every single wish come true! (Tap any candle to relight)'
-                  : 'Tap the glowing candles to make a wish'}
+                  ? 'May every dream in your heart come true, Shahmir!'
+                  : 'Tap individual candles or blow them all out together'}
               </p>
+
+              <button
+                type="button"
+                onClick={handleBlowAllCandles}
+                className="mt-3.5 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#FF69A6] to-[#E75480] text-white text-xs sm:text-sm font-semibold shadow-[0_8px_20px_rgba(231,84,128,0.3)] hover:scale-105 active:scale-95 transition-transform cursor-pointer whitespace-nowrap"
+              >
+                {allBlownOut ? (
+                  <>
+                    <Flame className="w-4 h-4" />
+                    <span>Relight Candles ✨</span>
+                  </>
+                ) : (
+                  <>
+                    <Wind className="w-4 h-4" />
+                    <span>Blow Candles &amp; Make a Wish ✨</span>
+                  </>
+                )}
+              </button>
             </div>
           </div>
 
@@ -400,17 +470,37 @@ export const StageFinalWish: React.FC<StageFinalWishProps> = ({ onReplay }) => {
           </div>
         </div>
 
-        {/* Replay Surprise Button & Footer */}
+        {/* Shahmir's Polaroid Photo Gallery + Lightbox */}
+        <ShahmirPolaroidGallery />
+
+        {/* Interactive Extras: Jar of Hearts & Birthday Love Coupons */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-14">
+          <LoveNoteJar />
+          <BirthdayCoupons />
+        </div>
+
+        {/* Replay Surprise & Love Shower Buttons + Footer */}
         <div className="flex flex-col items-center text-center pt-2 pb-6">
-          <button
-            type="button"
-            onClick={onReplay}
-            className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-white text-[#E75480] border-2 border-[#FF69A6] font-semibold text-base shadow-[0_10px_24px_rgba(231,84,128,0.2)] hover:bg-[#FF69A6] hover:text-white hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer whitespace-nowrap"
-          >
-            <RotateCcw className="w-4 h-4" />
-            <span>Replay Birthday Surprise</span>
-            <Sparkles className="w-4 h-4" />
-          </button>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <button
+              type="button"
+              onClick={triggerLoveShower}
+              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#FF69A6] to-[#E75480] text-white font-semibold text-base shadow-[0_12px_28px_rgba(231,84,128,0.35)] hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer whitespace-nowrap"
+            >
+              <Heart className="w-4 h-4 fill-white" />
+              <span>Send Love Shower 💗</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onReplay}
+              className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-white text-[#E75480] border-2 border-[#FF69A6] font-semibold text-base shadow-[0_10px_24px_rgba(231,84,128,0.2)] hover:bg-[#FF69A6] hover:text-white hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer whitespace-nowrap"
+            >
+              <RotateCcw className="w-4 h-4" />
+              <span>Replay Birthday Surprise</span>
+              <Sparkles className="w-4 h-4" />
+            </button>
+          </div>
 
           <footer className="mt-8 text-sm font-medium text-[#8A3A57]">
             Made with Love 💗
